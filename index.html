@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Consulta Experta | Tecnicatura en Gestión de Sistemas Acuícolas</title>
+  <style>
+    :root {
+      --azul-900: #06243b;
+      --azul-800: #0a3558;
+      --azul-700: #0f4c75;
+      --azul-600: #1b6b9b;
+      --azul-500: #2b8ec6;
+      --azul-100: #eaf4fb;
+      --azul-050: #f5fafe;
+      --gris-900: #1f2933;
+      --gris-700: #52606d;
+      --gris-500: #7b8794;
+      --gris-200: #d9e2ec;
+      --gris-100: #f0f4f8;
+      --blanco: #ffffff;
+      --ok: #0f766e;
+      --warn: #b45309;
+      --shadow: 0 18px 45px rgba(6, 36, 59, .14);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--gris-900);
+      background:
+        radial-gradient(circle at top left, rgba(43,142,198,.20), transparent 36rem),
+        linear-gradient(180deg, #f7fbfe 0%, #eef6fb 48%, #f6f9fc 100%);
+      line-height: 1.55;
+    }
+
+    header {
+      background:
+        linear-gradient(135deg, rgba(6,36,59,.98), rgba(15,76,117,.96)),
+        repeating-linear-gradient(45deg, rgba(255,255,255,.04) 0 2px, transparent 2px 14px);
+      color: var(--blanco);
+      padding: 38px 28px 34px;
+      border-bottom: 6px solid var(--azul-500);
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 28px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      text-transform: uppercase;
+      letter-spacing: .12em;
+      font-size: 12px;
+      color: #bfe3f7;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(28px, 4vw, 44px);
+      line-height: 1.08;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      margin-top: 16px;
+      max-width: 860px;
+      color: #e2f1fa;
+      font-size: 17px;
+    }
+
+    .badge-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      min-width: 230px;
+    }
+
+    .badge {
+      border: 1px solid rgba(255,255,255,.22);
+      background: rgba(255,255,255,.08);
+      border-radius: 999px;
+      padding: 10px 14px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: .03em;
+      white-space: nowrap;
+    }
+
+    main {
+      max-width: 1180px;
+      margin: -22px auto 50px;
+      padding: 0 22px;
+    }
+
+    .panel {
+      background: var(--blanco);
+      border: 1px solid rgba(15,76,117,.11);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    .intro {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.3fr .7fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    .intro h2, section h2 {
+      color: var(--azul-900);
+      margin: 0 0 12px;
+      font-size: 23px;
+    }
+
+    .intro p {
+      margin: 0 0 12px;
+    }
+
+    .conf-box {
+      background: linear-gradient(180deg, var(--azul-050), #fff);
+      border: 1px solid #cfe5f5;
+      border-radius: 16px;
+      padding: 18px;
+    }
+
+    .conf-box strong {
+      display: block;
+      color: var(--azul-800);
+      margin-bottom: 8px;
+    }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 282px 1fr;
+      gap: 22px;
+      margin-top: 22px;
+    }
+
+    nav {
+      position: sticky;
+      top: 16px;
+      align-self: start;
+      background: rgba(255,255,255,.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(15,76,117,.13);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(6,36,59,.08);
+      overflow: hidden;
+    }
+
+    nav .nav-title {
+      background: var(--azul-900);
+      color: #fff;
+      padding: 14px 16px;
+      font-weight: 800;
+      font-size: 14px;
+    }
+
+    nav a {
+      display: block;
+      padding: 11px 16px;
+      color: var(--azul-800);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gris-100);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    nav a:hover {
+      background: var(--azul-100);
+    }
+
+    .progress-wrap {
+      padding: 14px 16px 18px;
+      background: var(--azul-050);
+    }
+
+    .progress-label {
+      font-size: 12px;
+      color: var(--gris-700);
+      margin-bottom: 8px;
+      font-weight: 700;
+    }
+
+    .progress {
+      height: 9px;
+      background: #d8ecf7;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress > div {
+      height: 100%;
+      background: linear-gradient(90deg, var(--azul-600), var(--azul-500));
+      width: 0%;
+      transition: width .25s ease;
+    }
+
+    form {
+      display: flex;
+      flex-direction: column;
+      gap: 22px;
+    }
+
+    section {
+      background: var(--blanco);
+      border: 1px solid rgba(15,76,117,.12);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(6,36,59,.06);
+      padding: 26px;
+    }
+
+    section .section-kicker {
+      color: var(--azul-600);
+      font-size: 12px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .help {
+      color: var(--gris-700);
+      margin: 0 0 20px;
+      font-size: 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .field {
+      margin-bottom: 18px;
+    }
+
+    label, .question-label {
+      display: block;
+      font-weight: 800;
+      color: var(--azul-900);
+      margin-bottom: 8px;
+    }
+
+    .small {
+      font-size: 12px;
+      color: var(--gris-700);
+      margin-top: 5px;
+    }
+
+    input[type="text"], input[type="email"], select, textarea {
+      width: 100%;
+      border: 1px solid var(--gris-200);
+      border-radius: 12px;
+      padding: 12px 13px;
+      font: inherit;
+      background: #fff;
+      color: var(--gris-900);
+      outline: none;
+      transition: border .2s, box-shadow .2s;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--azul-500);
+      box-shadow: 0 0 0 4px rgba(43,142,198,.14);
+    }
+
+    textarea {
+      min-height: 96px;
+      resize: vertical;
+    }
+
+    .scale-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      overflow: hidden;
+      border: 1px solid var(--gris-200);
+      border-radius: 14px;
+      margin: 8px 0 18px;
+      background: #fff;
+    }
+
+    .scale-table th {
+      background: var(--azul-900);
+      color: #fff;
+      font-size: 12px;
+      padding: 10px 8px;
+      text-align: center;
+      position: sticky;
+      top: 0;
+      z-index: 1;
+    }
+
+    .scale-table th:first-child {
+      text-align: left;
+      width: 42%;
+    }
+
+    .scale-table td {
+      border-top: 1px solid var(--gris-100);
+      padding: 9px 8px;
+      text-align: center;
+      vertical-align: middle;
+      font-size: 13px;
+    }
+
+    .scale-table td:first-child {
+      text-align: left;
+      color: var(--gris-900);
+      font-weight: 600;
+      background: #fbfdff;
+    }
+
+    .scale-table tr:hover td {
+      background: var(--azul-050);
+    }
+
+    .scale-table input[type="radio"] {
+      transform: scale(1.1);
+      accent-color: var(--azul-700);
+      cursor: pointer;
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .check-card {
+      border: 1px solid var(--gris-200);
+      border-radius: 12px;
+      padding: 11px 12px;
+      background: #fff;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      cursor: pointer;
+      transition: background .2s, border .2s;
+      font-weight: 700;
+      color: var(--gris-900);
+    }
+
+    .check-card:hover {
+      border-color: var(--azul-500);
+      background: var(--azul-050);
+    }
+
+    .check-card input {
+      margin-top: 4px;
+      accent-color: var(--azul-700);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: flex-end;
+      padding: 22px;
+      background: rgba(255,255,255,.75);
+      border: 1px solid rgba(15,76,117,.12);
+      border-radius: var(--radius);
+      box-shadow: 0 10px 28px rgba(6,36,59,.06);
+    }
+
+    button {
+      appearance: none;
+      border: 0;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 800;
+      font-size: 14px;
+      cursor: pointer;
+      transition: transform .15s ease, box-shadow .15s ease, background .15s ease;
+    }
+
+    button:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--azul-800), var(--azul-600));
+      color: #fff;
+      box-shadow: 0 10px 22px rgba(15,76,117,.22);
+    }
+
+    .btn-secondary {
+      background: #fff;
+      color: var(--azul-800);
+      border: 1px solid #bdd9ea;
+    }
+
+    .btn-danger {
+      background: #fff7ed;
+      color: #9a3412;
+      border: 1px solid #fed7aa;
+    }
+
+    .notice {
+      display: none;
+      margin: 0 0 18px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #b6e2dc;
+      background: #ecfdf5;
+      color: #064e3b;
+      font-weight: 700;
+    }
+
+    .required::after {
+      content: " *";
+      color: #b91c1c;
+    }
+
+
+    .send-status {
+      flex-basis: 100%;
+      display: none;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid #bdd9ea;
+      background: #f5fafe;
+      color: #0a3558;
+      font-weight: 700;
+      text-align: left;
+    }
+    .send-status.ok {
+      border-color: #b6e2dc;
+      background: #ecfdf5;
+      color: #064e3b;
+    }
+    .send-status.error {
+      border-color: #fecaca;
+      background: #fef2f2;
+      color: #991b1b;
+    }
+    button[disabled] {
+      opacity: .65;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .footer {
+      max-width: 1180px;
+      margin: 20px auto 38px;
+      padding: 0 22px;
+      color: var(--gris-700);
+      font-size: 12px;
+      text-align: center;
+    }
+
+    .print-only { display: none; }
+
+    @media (max-width: 900px) {
+      .header-inner, .intro, .layout, .grid-2 {
+        grid-template-columns: 1fr;
+      }
+      nav {
+        position: static;
+      }
+      .checks {
+        grid-template-columns: 1fr;
+      }
+      .scale-table {
+        font-size: 12px;
+      }
+      .scale-table th:first-child {
+        width: 34%;
+      }
+      main {
+        padding: 0 14px;
+      }
+    }
+
+    @media print {
+      body {
+        background: #fff;
+      }
+      header, nav, .actions, .footer {
+        display: none;
+      }
+      main {
+        margin: 0;
+        padding: 0;
+        max-width: none;
+      }
+      .panel, section {
+        box-shadow: none;
+        border: 1px solid #ccc;
+        break-inside: avoid;
+      }
+      .layout {
+        display: block;
+      }
+      .intro {
+        display: block;
+      }
+      .print-only {
+        display: block;
+        text-align: center;
+        margin-bottom: 20px;
+      }
+      textarea {
+        min-height: 60px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div>
+        <div class="eyebrow">Instrumento de consulta experta</div>
+        <h1>Fundamentos para la Tecnicatura en Gestión de Sistemas Acuícolas</h1>
+        <div class="subtitle">
+          Proyecto “Desarrollo integral y Consolidación de la Acuicultura Fueguina 2025–2027”.
+          Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur · Consejo Federal de Inversiones.
+        </div>
+      </div>
+      <div class="badge-stack" aria-label="Identificación institucional">
+        <div class="badge">CFI</div>
+        <div class="badge">Tierra del Fuego</div>
+        <div class="badge">Consulta confidencial</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="print-only">
+      <h1>Instrumento de consulta experta</h1>
+      <p>Proyecto Desarrollo integral y Consolidación de la Acuicultura Fueguina 2025–2027</p>
+    </div>
+
+    <div class="panel intro">
+      <div>
+        <h2>Propósito del instrumento</h2>
+        <p>
+          Este formulario tiene por finalidad relevar opiniones expertas para orientar la definición de competencias,
+          alcances, contenidos y condiciones de implementación de una formación técnica en Gestión de Sistemas Acuícolas
+          adaptada a las prioridades de Tierra del Fuego.
+        </p>
+        <p>
+          La consulta busca vincular el perfil profesional con competencias observables en ámbitos reales de desempeño:
+          operación de sistemas acuícolas, calidad de agua, sanidad, bioseguridad, trazabilidad, infraestructura,
+          gestión operativa, normativa, cadena de valor y vinculación territorial.
+        </p>
+      </div>
+      <div class="conf-box">
+        <strong>Confidencialidad y uso de la información</strong>
+        Las respuestas serán analizadas en forma agregada. La identidad de las personas consultadas no será difundida,
+        en atención al carácter experto del relevamiento, al tamaño acotado del universo consultado y a la necesidad
+        de preservar independencia de criterio y reducir sesgos de autoridad.
+      </div>
+    </div>
+
+    <div class="layout">
+      <nav aria-label="Navegación del cuestionario">
+        <div class="nav-title">Secciones</div>
+        <a href="#s1">1. Caracterización experta</a>
+        <a href="#s2">2. Necesidad del perfil</a>
+        <a href="#s3">3. Ámbitos de desempeño</a>
+        <a href="#s4">4. Competencias productivas</a>
+        <a href="#s5">5. Sanidad y bioseguridad</a>
+        <a href="#s6">6. Infraestructura</a>
+        <a href="#s7">7. Trazabilidad y calidad</a>
+        <a href="#s8">8. Gestión y cadena de valor</a>
+        <a href="#s9">9. Ambiente y normativa</a>
+        <a href="#s10">10. Priorización territorial</a>
+        <a href="#s11">11. Organización curricular</a>
+        <a href="#s12">12. Modalidad y prácticas</a>
+        <a href="#s13">13. Alcances del título</a>
+        <a href="#s14">14. Validación final</a>
+        <div class="progress-wrap">
+          <div class="progress-label">Avance de carga</div>
+          <div class="progress"><div id="progressBar"></div></div>
+        </div>
+      </nav>
+
+      <form id="surveyForm">
+        <div id="notice" class="notice">Respuestas guardadas localmente en este navegador.</div>
+
+        <section id="s1">
+          <div class="section-kicker">Sección 1</div>
+          <h2>Caracterización anónima del experto</h2>
+          <p class="help">No se solicita nombre ni institución específica. La información se utilizará sólo para caracterizar el universo consultado.</p>
+          <div class="grid-2">
+            <div class="field">
+              <label class="required" for="area_desempeno">Área principal de desempeño</label>
+              <select id="area_desempeno" name="area_desempeno" required>
+                <option value="">Seleccionar...</option>
+                <option>Gestión pública sectorial</option>
+                <option>Producción acuícola</option>
+                <option>Educación técnica / formación profesional</option>
+                <option>Investigación / desarrollo tecnológico</option>
+                <option>Sanidad / inocuidad / bioseguridad</option>
+                <option>Ambiente</option>
+                <option>Calidad / trazabilidad / certificación</option>
+                <option>Infraestructura / operación</option>
+                <option>Comercialización / cadena de valor</option>
+                <option>Otra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="required" for="tipo_institucion">Tipo de institución de pertenencia</label>
+              <select id="tipo_institucion" name="tipo_institucion" required>
+                <option value="">Seleccionar...</option>
+                <option>Organismo público provincial</option>
+                <option>Organismo público nacional</option>
+                <option>Universidad / institución educativa</option>
+                <option>Organismo científico-técnico</option>
+                <option>Sector productivo</option>
+                <option>Organización territorial / cooperativa</option>
+                <option>Consultoría / asistencia técnica</option>
+                <option>Otra</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="required" for="experiencia">Experiencia en acuicultura o áreas vinculadas</label>
+              <select id="experiencia" name="experiencia" required>
+                <option value="">Seleccionar...</option>
+                <option>Menos de 3 años</option>
+                <option>3 a 5 años</option>
+                <option>6 a 10 años</option>
+                <option>Más de 10 años</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="required" for="relacion_tdf">Relación con Tierra del Fuego</label>
+              <select id="relacion_tdf" name="relacion_tdf" required>
+                <option value="">Seleccionar...</option>
+                <option>Trabajo directo en la provincia</option>
+                <option>Conocimiento técnico del caso fueguino</option>
+                <option>Experiencia en otra región aplicable a Tierra del Fuego</option>
+                <option>Referencia sectorial general</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <section id="s2">
+          <div class="section-kicker">Sección 2</div>
+          <h2>Validación de la necesidad del perfil</h2>
+          <p class="help">Escala: 1 = nada relevante · 5 = muy relevante.</p>
+          <div class="scale-block" data-name-prefix="necesidad" data-items='[
+            "Formación técnica específica en Gestión de Sistemas Acuícolas para Tierra del Fuego",
+            "Articulación de la formación con el Centro Pesquero y Acuícola Provincial",
+            "Inclusión de producción de semilla y juveniles de trucha",
+            "Inclusión de acuicultura marina y mitilicultura",
+            "Inclusión de sistemas RAS, hatcheries y tecnologías de monitoreo",
+            "Inclusión de trazabilidad, calidad e inocuidad",
+            "Inclusión de gestión operativa, costos e indicadores productivos"
+          ]'></div>
+          <div class="field">
+            <label for="razon_creacion">Principal razón para crear o fortalecer este perfil en Tierra del Fuego</label>
+            <textarea id="razon_creacion" name="razon_creacion"></textarea>
+          </div>
+        </section>
+
+        <section id="s3">
+          <div class="section-kicker">Sección 3</div>
+          <h2>Ámbitos de desempeño esperados</h2>
+          <p class="help">Indique la importancia de que la persona egresada pueda desempeñarse en los siguientes ámbitos. Escala: 1 = baja importancia · 5 = máxima importancia.</p>
+          <div class="scale-block" data-name-prefix="ambitos" data-items='[
+            "Centro Pesquero y Acuícola Provincial",
+            "Estación Río Olivia",
+            "Hatcheries y centros de producción de semilla",
+            "Sistemas de engorde de trucha",
+            "Sistemas RAS",
+            "Proyectos de mitilicultura",
+            "Laboratorios o espacios de monitoreo",
+            "Plantas de procesamiento primario",
+            "Organismos públicos",
+            "Cooperativas / productores territoriales",
+            "Empresas privadas",
+            "Equipos de asistencia técnica y extensión",
+            "Proyectos demostrativos o educativos"
+          ]'></div>
+          <div class="field">
+            <label for="otro_ambito">Otro ámbito de desempeño a considerar</label>
+            <textarea id="otro_ambito" name="otro_ambito"></textarea>
+          </div>
+        </section>
+
+        <section id="s4">
+          <div class="section-kicker">Sección 4</div>
+          <h2>Competencias técnicas productivas</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="comp_prod" data-items='[
+            "Reconocer y caracterizar sistemas acuícolas continentales y marinos",
+            "Participar en reproducción, incubación, cría, engorde, cosecha y postcosecha",
+            "Manejar alimentación, biomasa, clasificación y traslado",
+            "Medir, registrar e interpretar variables de calidad de agua",
+            "Controlar crecimiento, mortalidad, conversión alimenticia y desempeño productivo",
+            "Aplicar protocolos de manejo y bienestar animal",
+            "Operar instrumental básico de medición",
+            "Participar en producción de semilla y juveniles",
+            "Reconocer particularidades de salmonicultura",
+            "Reconocer particularidades de mitilicultura",
+            "Identificar riesgos operativos en sistemas acuícolas",
+            "Colaborar en mejoras productivas"
+          ]'></div>
+        </section>
+
+        <section id="s5">
+          <div class="section-kicker">Sección 5</div>
+          <h2>Competencias sanitarias, de bioseguridad y bienestar animal</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="sanidad" data-items='[
+            "Aplicar procedimientos de prevención sanitaria",
+            "Reconocer signos generales de problemas sanitarios",
+            "Ejecutar rutinas de limpieza y desinfección",
+            "Aplicar medidas de cuarentena y control de ingreso",
+            "Registrar eventos sanitarios",
+            "Colaborar en planes de bioseguridad",
+            "Aplicar criterios de bienestar animal",
+            "Diferenciar responsabilidades técnicas propias del perfil y responsabilidades reservadas a profesionales competentes"
+          ]'></div>
+        </section>
+
+        <section id="s6">
+          <div class="section-kicker">Sección 6</div>
+          <h2>Competencias en infraestructura, equipamiento y mantenimiento</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="infra" data-items='[
+            "Reconocer componentes básicos de sistemas hidráulicos",
+            "Operar bombas, filtros, aireación y oxigenación",
+            "Participar en mantenimiento preventivo básico",
+            "Comprender el funcionamiento general de sistemas RAS",
+            "Operar incubadoras y equipamiento de hatchery",
+            "Registrar fallas, consumos y eventos operativos",
+            "Colaborar con protocolos de contingencia",
+            "Interpretar esquemas básicos de layout productivo",
+            "Reconocer requerimientos energéticos e hídricos del sistema"
+          ]'></div>
+        </section>
+
+        <section id="s7">
+          <div class="section-kicker">Sección 7</div>
+          <h2>Competencias en trazabilidad, calidad e inocuidad</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="trazabilidad" data-items='[
+            "Registrar datos productivos por lote",
+            "Aplicar fichas de trazabilidad",
+            "Documentar movimientos, cosecha y destino",
+            "Colaborar con buenas prácticas acuícolas",
+            "Participar en controles de inocuidad",
+            "Reconocer documentación sanitaria y comercial básica",
+            "Interpretar criterios de calidad",
+            "Participar en sistemas de certificación o sellos",
+            "Utilizar herramientas digitales de registro y monitoreo"
+          ]'></div>
+        </section>
+
+        <section id="s8">
+          <div class="section-kicker">Sección 8</div>
+          <h2>Competencias en gestión operativa, costos y cadena de valor</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="gestion" data-items='[
+            "Registrar consumos de alimento, energía, agua e insumos",
+            "Interpretar costos operativos básicos",
+            "Calcular indicadores simples de eficiencia",
+            "Elaborar reportes técnicos breves",
+            "Colaborar en planificación de ciclos productivos",
+            "Participar en procesos de mejora operativa",
+            "Reconocer oportunidades de agregado de valor",
+            "Comprender aspectos básicos de comercialización",
+            "Participar en asistencia técnica a productores"
+          ]'></div>
+        </section>
+
+        <section id="s9">
+          <div class="section-kicker">Sección 9</div>
+          <h2>Competencias ambientales y normativas</h2>
+          <p class="help">Escala: 1 = prescindible · 5 = imprescindible.</p>
+          <div class="scale-block" data-name-prefix="ambiente" data-items='[
+            "Reconocer normativa básica aplicable a la acuicultura",
+            "Comprender habilitaciones y permisos generales",
+            "Identificar riesgos ambientales",
+            "Registrar parámetros asociados al manejo ambiental",
+            "Colaborar con manejo de efluentes",
+            "Aplicar criterios de sostenibilidad",
+            "Reconocer exigencias de organismos de control",
+            "Comprender la relación entre ambiente, producción y licencia social"
+          ]'></div>
+        </section>
+
+        <section id="s10">
+          <div class="section-kicker">Sección 10</div>
+          <h2>Priorización territorial para Tierra del Fuego</h2>
+          <p class="help">Seleccione hasta cinco ejes que considera prioritarios para una tecnicatura fueguina.</p>
+          <div class="checks max-five" id="prioridades">
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Producción de semilla y juveniles de trucha">Producción de semilla y juveniles de trucha</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Engorde de trucha">Engorde de trucha</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Mitilicultura">Mitilicultura</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Acuicultura marina">Acuicultura marina</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Sistemas RAS">Sistemas RAS</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Hatcheries">Hatcheries</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Calidad de agua">Calidad de agua</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Sanidad y bioseguridad">Sanidad y bioseguridad</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Trazabilidad y registros">Trazabilidad y registros</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Infraestructura y mantenimiento">Infraestructura y mantenimiento</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Procesamiento primario">Procesamiento primario</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Gestión de costos">Gestión de costos</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Normativa y habilitaciones">Normativa y habilitaciones</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Asistencia técnica y extensión">Asistencia técnica y extensión</label>
+            <label class="check-card"><input type="checkbox" name="prioridades" value="Comercialización y cadena de valor">Comercialización y cadena de valor</label>
+          </div>
+          <div class="small" id="prioridadesCounter">0 de 5 seleccionadas.</div>
+          <div class="field" style="margin-top:16px">
+            <label for="prioridades_justificacion">Justificación breve de las prioridades seleccionadas</label>
+            <textarea id="prioridades_justificacion" name="prioridades_justificacion"></textarea>
+          </div>
+        </section>
+
+        <section id="s11">
+          <div class="section-kicker">Sección 11</div>
+          <h2>Organización curricular sugerida</h2>
+          <p class="help">Indique la importancia de incluir las siguientes áreas en una formación técnica de dos años. Escala: 1 = baja importancia · 5 = máxima importancia.</p>
+          <div class="scale-block" data-name-prefix="curricular" data-items='[
+            "Biología de organismos acuáticos",
+            "Química y calidad de agua",
+            "Matemática, estadística y registros",
+            "Ambiente y ecología acuática",
+            "Sistemas acuícolas continentales",
+            "Sistemas acuícolas marinos",
+            "Nutrición y alimentación",
+            "Reproducción, incubación y juveniles",
+            "Sanidad y bioseguridad",
+            "Infraestructura y mantenimiento",
+            "RAS y tecnologías de monitoreo",
+            "Calidad, inocuidad y trazabilidad",
+            "Gestión operativa y costos",
+            "Legislación y habilitaciones",
+            "Procesamiento y agregado de valor",
+            "Comercialización",
+            "Asistencia técnica y extensión",
+            "Práctica profesional supervisada",
+            "Proyecto final integrador"
+          ]'></div>
+          <div class="field">
+            <label for="organizacion_dos_anos">Organización más adecuada para una formación de dos años</label>
+            <select id="organizacion_dos_anos" name="organizacion_dos_anos">
+              <option value="">Seleccionar...</option>
+              <option>Cuatro cuatrimestres con prácticas distribuidas</option>
+              <option>Tres cuatrimestres teórico-prácticos y un cuatrimestre de práctica/proyecto</option>
+              <option>Modalidad modular intensiva</option>
+              <option>Trayecto híbrido con prácticas presenciales concentradas</option>
+              <option>Otra</option>
+            </select>
+          </div>
+        </section>
+
+        <section id="s12">
+          <div class="section-kicker">Sección 12</div>
+          <h2>Modalidad de enseñanza y prácticas</h2>
+          <p class="help">Escala: 1 = baja importancia · 5 = máxima importancia.</p>
+          <div class="scale-block" data-name-prefix="modalidad" data-items='[
+            "Modalidad híbrida",
+            "Prácticas presenciales obligatorias",
+            "Prácticas en el Centro Pesquero y Acuícola Provincial",
+            "Visitas técnicas a establecimientos",
+            "Uso de simuladores o casos documentados",
+            "Práctica profesional supervisada",
+            "Proyecto final aplicado a un caso real",
+            "Participación de productores o técnicos invitados"
+          ]'></div>
+          <div class="field">
+            <label for="condiciones_practicas">Condiciones mínimas para que las prácticas resulten pertinentes</label>
+            <textarea id="condiciones_practicas" name="condiciones_practicas"></textarea>
+          </div>
+        </section>
+
+        <section id="s13">
+          <div class="section-kicker">Sección 13</div>
+          <h2>Alcance y límites del título</h2>
+          <p class="help">Estas preguntas permiten precisar el alcance del perfil sin sobredimensionar incumbencias profesionales.</p>
+          <div class="field">
+            <label for="autonomas">Actividades que el/la técnico/a podría realizar de manera autónoma</label>
+            <textarea id="autonomas" name="autonomas"></textarea>
+          </div>
+          <div class="field">
+            <label for="supervision">Actividades que debería realizar bajo supervisión profesional</label>
+            <textarea id="supervision" name="supervision"></textarea>
+          </div>
+          <div class="field">
+            <label for="excluidas">Actividades que no deberían formar parte del alcance del título</label>
+            <textarea id="excluidas" name="excluidas"></textarea>
+          </div>
+          <div class="field">
+            <label for="recaudos">Recaudos normativos o institucionales a contemplar</label>
+            <textarea id="recaudos" name="recaudos"></textarea>
+          </div>
+        </section>
+
+        <section id="s14">
+          <div class="section-kicker">Sección 14</div>
+          <h2>Validación final de la estructura propuesta</h2>
+          <p class="help">Indique su apreciación general sobre la pertinencia de avanzar hacia una Tecnicatura en Gestión de Sistemas Acuícolas de dos años, con modalidad híbrida, prácticas presenciales y orientación territorial fueguina.</p>
+          <div class="field">
+            <label for="validacion_general" class="required">Evaluación global</label>
+            <select id="validacion_general" name="validacion_general" required>
+              <option value="">Seleccionar...</option>
+              <option>Sí, sin modificaciones relevantes</option>
+              <option>Sí, con ajustes menores</option>
+              <option>Sí, pero requiere ajustes importantes</option>
+              <option>No, debería reformularse sustancialmente</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="modificacion_imprescindible">Modificación imprescindible que realizaría</label>
+            <textarea id="modificacion_imprescindible" name="modificacion_imprescindible"></textarea>
+          </div>
+          <div class="field">
+            <label for="contenido_eliminar">Contenido que eliminaría por no ser prioritario</label>
+            <textarea id="contenido_eliminar" name="contenido_eliminar"></textarea>
+          </div>
+          <div class="field">
+            <label for="contenido_agregar">Contenido que agregaría</label>
+            <textarea id="contenido_agregar" name="contenido_agregar"></textarea>
+          </div>
+          <div class="field">
+            <label for="riesgo_implementacion">Principal riesgo para la implementación</label>
+            <textarea id="riesgo_implementacion" name="riesgo_implementacion"></textarea>
+          </div>
+        </section>
+
+        <div class="actions">
+          <div id="sendStatus" class="send-status"></div>
+          <button type="button" class="btn-primary" id="sendGoogleBtn">Enviar respuesta</button>
+          <button type="button" class="btn-secondary" id="saveBtn">Guardar localmente</button>
+          <button type="button" class="btn-secondary" id="exportJsonBtn">Exportar JSON</button>
+          <button type="button" class="btn-secondary" id="exportCsvBtn">Exportar CSV</button>
+          <button type="button" class="btn-secondary" onclick="window.print()">Imprimir / Guardar PDF</button>
+          <button type="button" class="btn-secondary" id="viewResultsBtn">Ver resultados</button>
+          <button type="reset" class="btn-danger" id="clearBtn">Limpiar formulario</button>
+          <button type="submit" class="btn-secondary">Validar formulario</button>
+        </div>
+      </form>
+    </div>
+  </main>
+
+  <div class="footer">
+    Instrumento metodológico de consulta experta con registro en Google Sheets · Desarrollo integral y Consolidación de la Acuicultura Fueguina 2025–2027 · CFI · Provincia de Tierra del Fuego, Antártida e Islas del Atlántico Sur.
+  </div>
+
+<script>
+(function() {
+  const ENDPOINT_URL = "https://script.google.com/macros/s/AKfycbw3wiSdbjHBKKpE5-G3f_1IqSkV3cPzms19cXJznXTWswoPsEyGVv_A8p3rpuj-FJkGzg/exec";
+  const SHEET_RESULTS_URL = "https://docs.google.com/spreadsheets/d/1rux2MMyscgswx4pB1AJG6oMmjPtzG0ljHxQWg1kGR-A/edit?gid=0#gid=0";
+  const form = document.getElementById('surveyForm');
+  const notice = document.getElementById('notice');
+  const progressBar = document.getElementById('progressBar');
+  const storageKey = 'consulta_experta_tecnicatura_acuicola_tdf';
+
+  function slugify(text) {
+    return text.toString().normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, '_').replace(/^_|_$/g, '').slice(0, 60);
+  }
+
+  function renderScaleBlocks() {
+    document.querySelectorAll('.scale-block').forEach(block => {
+      const prefix = block.dataset.namePrefix;
+      const items = JSON.parse(block.dataset.items);
+      const table = document.createElement('table');
+      table.className = 'scale-table';
+      table.innerHTML = `
+        <thead>
+          <tr>
+            <th>Ítem evaluado</th>
+            <th>1</th><th>2</th><th>3</th><th>4</th><th>5</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      `;
+      const tbody = table.querySelector('tbody');
+      items.forEach((item, idx) => {
+        const safe = `${prefix}_${String(idx+1).padStart(2,'0')}_${slugify(item)}`;
+        const tr = document.createElement('tr');
+        const tdItem = document.createElement('td');
+        tdItem.textContent = item;
+        tr.appendChild(tdItem);
+        for (let i = 1; i <= 5; i++) {
+          const td = document.createElement('td');
+          const input = document.createElement('input');
+          input.type = 'radio';
+          input.name = safe;
+          input.value = String(i);
+          input.setAttribute('aria-label', `${item}: ${i}`);
+          td.appendChild(input);
+          tr.appendChild(td);
+        }
+        tbody.appendChild(tr);
+      });
+      block.appendChild(table);
+    });
+  }
+
+  function getFormData() {
+    const data = {};
+    const fd = new FormData(form);
+    for (const [key, value] of fd.entries()) {
+      if (data[key]) {
+        if (!Array.isArray(data[key])) data[key] = [data[key]];
+        data[key].push(value);
+      } else {
+        data[key] = value;
+      }
+    }
+    data._metadata = {
+      instrumento: 'Consulta experta - Tecnicatura en Gestión de Sistemas Acuícolas',
+      proyecto: 'Desarrollo integral y Consolidación de la Acuicultura Fueguina 2025-2027',
+      provincia: 'Tierra del Fuego, Antártida e Islas del Atlántico Sur',
+      organismo: 'Consejo Federal de Inversiones',
+      fecha_exportacion: new Date().toISOString()
+    };
+    return data;
+  }
+
+  function setFormData(data) {
+    Object.entries(data).forEach(([key, value]) => {
+      if (key === '_metadata') return;
+      const values = Array.isArray(value) ? value : [value];
+      values.forEach(v => {
+        const escaped = CSS.escape(key);
+        const controls = form.querySelectorAll(`[name="${escaped}"]`);
+        controls.forEach(control => {
+          if (control.type === 'radio' || control.type === 'checkbox') {
+            if (control.value === v) control.checked = true;
+          } else {
+            control.value = v;
+          }
+        });
+      });
+    });
+    updateProgress();
+    updatePrioridadesCounter();
+  }
+
+  function saveLocal() {
+    localStorage.setItem(storageKey, JSON.stringify(getFormData()));
+    notice.style.display = 'block';
+    setTimeout(() => notice.style.display = 'none', 3200);
+  }
+
+  function loadLocal() {
+    const raw = localStorage.getItem(storageKey);
+    if (!raw) return;
+    try {
+      setFormData(JSON.parse(raw));
+    } catch(e) {
+      console.warn('No se pudo recuperar el guardado local', e);
+    }
+  }
+
+  function download(filename, content, mime) {
+    const blob = new Blob([content], {type: mime});
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    const stamp = new Date().toISOString().slice(0,10);
+    a.href = url;
+    a.download = filename.replace('{date}', stamp);
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  }
+
+  function exportJson() {
+    download('consulta_experta_tecnicatura_acuicola_tdf_{date}.json', JSON.stringify(getFormData(), null, 2), 'application/json;charset=utf-8');
+  }
+
+  function csvEscape(value) {
+    const s = Array.isArray(value) ? value.join('; ') : String(value ?? '');
+    return '"' + s.replace(/"/g, '""') + '"';
+  }
+
+  function exportCsv() {
+    const data = getFormData();
+    const rows = [['campo', 'respuesta']];
+    Object.entries(data).forEach(([key, value]) => {
+      if (key === '_metadata') return;
+      rows.push([key, Array.isArray(value) ? value.join('; ') : value]);
+    });
+    const csv = rows.map(r => r.map(csvEscape).join(',')).join('\n');
+    download('consulta_experta_tecnicatura_acuicola_tdf_{date}.csv', csv, 'text/csv;charset=utf-8');
+  }
+
+  function updateProgress() {
+    const controls = [...form.querySelectorAll('input[type="text"], input[type="email"], select, textarea')]
+      .filter(el => el.offsetParent !== null);
+    const radioNames = new Set([...form.querySelectorAll('input[type="radio"]')].map(r => r.name));
+    const checkGroups = ['prioridades'];
+
+    let total = controls.length + radioNames.size + checkGroups.length;
+    let completed = 0;
+
+    controls.forEach(el => {
+      if (el.value && el.value.trim() !== '') completed++;
+    });
+
+    radioNames.forEach(name => {
+      if (form.querySelector(`input[type="radio"][name="${CSS.escape(name)}"]:checked`)) completed++;
+    });
+
+    checkGroups.forEach(name => {
+      if (form.querySelector(`input[type="checkbox"][name="${CSS.escape(name)}"]:checked`)) completed++;
+    });
+
+    const pct = total ? Math.round((completed / total) * 100) : 0;
+    progressBar.style.width = `${pct}%`;
+  }
+
+  function updatePrioridadesCounter() {
+    const checked = document.querySelectorAll('input[name="prioridades"]:checked').length;
+    document.getElementById('prioridadesCounter').textContent = `${checked} de 5 seleccionadas.`;
+  }
+
+  function enforceMaxFive(e) {
+    if (e.target.name !== 'prioridades') return;
+    const checked = document.querySelectorAll('input[name="prioridades"]:checked');
+    if (checked.length > 5) {
+      e.target.checked = false;
+      alert('Seleccione hasta cinco ejes prioritarios.');
+    }
+    updatePrioridadesCounter();
+  }
+
+
+  function setSendStatus(message, type) {
+    const box = document.getElementById('sendStatus');
+    if (!box) return;
+    box.textContent = message;
+    box.className = 'send-status' + (type ? ' ' + type : '');
+    box.style.display = 'block';
+  }
+
+  async function enviarRespuestaGoogleSheet() {
+    if (!validateCompletion()) return;
+
+    const btn = document.getElementById('sendGoogleBtn');
+    const data = getFormData();
+
+    try {
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Enviando...';
+      }
+
+      setSendStatus('Enviando respuesta a la planilla...', '');
+
+      await fetch(ENDPOINT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'text/plain;charset=utf-8'
+        },
+        body: JSON.stringify(data)
+      });
+
+      saveLocal();
+      setSendStatus('Respuesta enviada. Verifique la planilla si desea confirmar la recepción.', 'ok');
+      alert('Respuesta enviada correctamente. Muchas gracias por su participación.');
+
+    } catch (error) {
+      console.error(error);
+      setSendStatus('No se pudo enviar la respuesta. Puede exportarla en CSV o JSON como respaldo.', 'error');
+      alert('No se pudo enviar la respuesta. Puede exportarla en CSV o JSON como respaldo.');
+    } finally {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = 'Enviar respuesta';
+      }
+    }
+  }
+
+  function verResultados() {
+    window.open(SHEET_RESULTS_URL, '_blank', 'noopener,noreferrer');
+  }
+
+  function validateCompletion() {
+    const required = form.querySelectorAll('[required]');
+    for (const el of required) {
+      if (!el.value) {
+        el.focus();
+        alert('Complete los campos obligatorios antes de finalizar.');
+        return false;
+      }
+    }
+    return true;
+  }
+
+  renderScaleBlocks();
+  loadLocal();
+  updateProgress();
+
+  form.addEventListener('input', updateProgress);
+  form.addEventListener('change', function(e) {
+    updateProgress();
+    enforceMaxFive(e);
+  });
+  document.getElementById('sendGoogleBtn').addEventListener('click', enviarRespuestaGoogleSheet);
+  document.getElementById('viewResultsBtn').addEventListener('click', verResultados);
+  document.getElementById('saveBtn').addEventListener('click', saveLocal);
+  document.getElementById('exportJsonBtn').addEventListener('click', exportJson);
+  document.getElementById('exportCsvBtn').addEventListener('click', exportCsv);
+  document.getElementById('clearBtn').addEventListener('click', function() {
+    if (confirm('¿Desea limpiar el formulario y borrar el guardado local?')) {
+      localStorage.removeItem(storageKey);
+      setTimeout(() => { updateProgress(); updatePrioridadesCounter(); }, 0);
+    }
+  });
+  form.addEventListener('submit', function(e) {
+    e.preventDefault();
+    if (!validateCompletion()) return;
+    saveLocal();
+    alert('Formulario validado. Para registrar la respuesta en la planilla, utilice el botón “Enviar respuesta”.');
+  });
+
+  // Autosave cada 30 segundos.
+  setInterval(saveLocal, 30000);
+})();
+</script>
+</body>
+</html>
